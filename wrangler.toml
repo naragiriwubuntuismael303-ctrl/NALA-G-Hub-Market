@@ -1,0 +1,5 @@
+name = "nala-g-hub-market"
+compatibility_date = "2026-12-26"
+
+[assets]
+directory = "./"
