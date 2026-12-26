@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NALA-G Market | Global & Pi Network Marketplace</title>
+  <title>NALA-G Hub Market | Global &amp; Pi Network Marketplace</title>
   <style>
     :root {
       --primary: #ff6a00;
@@ -28,7 +28,6 @@
       color: var(--dark);
     }
 
-    /* Header & Search */
     header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
@@ -45,6 +44,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .nav-container {
@@ -122,7 +123,6 @@
       cursor: pointer;
     }
 
-    /* Hero Banner */
     .hero {
       max-width: 1200px;
       margin: 16px auto;
@@ -161,7 +161,6 @@
       font-weight: 600;
     }
 
-    /* Products Grid */
     .container {
       max-width: 1200px;
       margin: 20px auto;
@@ -192,7 +191,7 @@
 
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
     }
 
     .card-img {
@@ -252,16 +251,29 @@
       background: var(--primary-dark);
     }
 
-    /* Checkout Modal */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--white);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      color: #6b7280;
+    }
+
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0, 0, 0, 0.55);
       z-index: 200;
       align-items: center;
       justify-content: center;
       padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
     }
 
     .modal {
@@ -285,13 +297,14 @@
 
     .payment-methods {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin: 14px 0;
     }
 
     .pay-option {
       border: 2px solid var(--border);
+      background: var(--white);
       border-radius: 8px;
       padding: 10px 6px;
       text-align: center;
@@ -339,6 +352,46 @@
       margin-bottom: 12px;
     }
 
+    .cart-list {
+      list-style: none;
+      margin: 12px 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .status-banner {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-inner {
+      background: #eef2ff;
+      color: #312e81;
+      border: 1px solid #c7d2fe;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     footer {
       text-align: center;
       padding: 24px 16px;
@@ -351,35 +404,41 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="top-bar">
-      <span>🛡️ Escrow Protection Active on All Orders</span>
+      <span>Escrow Protection Active on All Orders</span>
       <span>Pi Mainnet Ready</span>
     </div>
     <div class="nav-container">
-      <a href="#" class="logo">NALA-G <span>Market</span></a>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search products, electronics, fashion..." onkeyup="filterProducts()" />
-        <button onclick="filterProducts()">Search</button>
-      </div>
+      <a href="#" class="logo">NALA-G <span>Hub Market</span></a>
+      <form class="search-box" id="searchForm">
+        <input type="text" id="searchInput" placeholder="Search products, electronics, fashion..." autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
       <div class="nav-actions">
-        <button class="btn-wallet" onclick="connectPi()">Connect Pi Wallet</button>
-        <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+        <button type="button" class="btn-wallet" id="walletBtn">Connect Pi Wallet</button>
+        <button type="button" class="cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
       </div>
     </div>
   </header>
 
+  <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+    <div class="status-inner">
+      <span id="statusText"></span>
+      <button type="button" id="statusDismiss" style="border:none;background:none;font-weight:700;cursor:pointer;">×</button>
+    </div>
+  </div>
+
   <section class="hero">
     <div class="hero-card">
       <div>
-        <h1>Shop Smarter with Escrow & QR Payments</h1>
+        <h1>Shop Smarter with Escrow &amp; QR Payments</h1>
         <p>Pay securely using Pi Network, Mobile Money, or Cash on Delivery.</p>
         <div class="badges">
-          <span class="badge">π Pi Network</span>
-          <span class="badge">📱 Mobile Money</span>
-          <span class="badge">💵 Cash</span>
-          <span class="badge">📷 QR Scan</span>
+          <span class="badge">Pi Network</span>
+          <span class="badge">Mobile Money</span>
+          <span class="badge">Cash</span>
+          <span class="badge">QR Scan</span>
         </div>
       </div>
     </div>
@@ -390,34 +449,42 @@
     <div class="grid" id="productGrid"></div>
   </main>
 
-  <!-- Checkout / QR Modal -->
-  <div class="modal-overlay" id="checkoutModal">
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
     <div class="modal">
-      <button class="modal-close" onclick="closeModal()">×</button>
+      <button type="button" class="modal-close" id="closeCheckout" aria-label="Close">×</button>
       <h3 id="modalTitle">Checkout</h3>
       <p id="modalPrice" style="margin-top:4px; font-weight:700; color:#ff6a00;"></p>
 
-      <div class="payment-methods">
-        <div class="pay-option active" onclick="selectPay(this, 'Pi Network')">π Pi Pay</div>
-        <div class="pay-option" onclick="selectPay(this, 'Mobile Money')">📱 MoMo</div>
-        <div class="pay-option" onclick="selectPay(this, 'Cash')">💵 Cash</div>
+      <div class="payment-methods" role="group" aria-label="Payment methods">
+        <button type="button" class="pay-option active" data-method="Pi Network">Pi Pay</button>
+        <button type="button" class="pay-option" data-method="Mobile Money">MoMo</button>
+        <button type="button" class="pay-option" data-method="Cash">Cash</button>
       </div>
 
       <div class="qr-box">
-        <div class="qr-placeholder"></div>
+        <div class="qr-placeholder" aria-hidden="true"></div>
         <p id="qrInstruction" style="font-size:12px; font-weight:600;">Scan QR with Pi Browser to lock funds in Escrow</p>
       </div>
 
       <div class="escrow-notice">
-        🔒 <strong>Escrow Active:</strong> Payment is held safely and released to the seller only after you confirm delivery.
+        <strong>Escrow Active:</strong> Payment is held safely and released to the seller only after you confirm delivery.
       </div>
 
-      <button class="btn-buy" style="width:100%;" onclick="confirmOrder()">Confirm & Hold in Escrow</button>
+      <button type="button" class="btn-buy" id="confirmOrderBtn" style="width:100%;">Confirm &amp; Hold in Escrow</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeCart" aria-label="Close">×</button>
+      <h3>Escrow Orders &amp; Cart</h3>
+      <ul class="cart-list" id="cartList"></ul>
+      <p id="cartEmptyMsg" style="font-size:13px;color:#6b7280;">No orders placed yet.</p>
     </div>
   </div>
 
   <footer>
-    © 2026 NALA-G Market • Secure E-Commerce with Pi Network, Mobile Money & Cash Escrow
+    © 2026 NALA-G Hub Market • Secure E-Commerce with Pi Network, Mobile Money &amp; Cash Escrow
   </footer>
 
   <script>
@@ -428,149 +495,176 @@
       { id: 4, name: "Studio Condenser Microphone", priceUsd: 55, pricePi: 1.85, icon: "🎙️" }
     ];
 
-    let cartCount = 0;
+    const orders = [];
     let selectedPayment = "Pi Network";
     let currentProduct = null;
+    let walletConnected = false;
+
+    const productGrid = document.getElementById("productGrid");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const cartModal = document.getElementById("cartModal");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusText = document.getElementById("statusText");
+
+    function showStatus(msg) {
+      statusText.textContent = msg;
+      statusBanner.classList.add("show");
+    }
 
     function renderProducts(list) {
-      const grid = document.getElementById("productGrid");
-      grid.innerHTML = "";
-      list.forEach(p => {
-        grid.innerHTML += `
-          <div class="card">
-            <div class="card-img">${p.icon}</div>
-            <div class="card-body">
-              <div class="card-title">${p.name}</div>
-              <div class="price">$${p.priceUsd} USD</div>
-              <div class="pi-price">≈ ${p.pricePi} π</div>
-              <div class="escrow-tag">✔ Escrow Protected</div>
-              <button class="btn-buy" onclick="openCheckout(${p.id})">Buy / Pay with QR</button>
-            </div>
-          </div>
-        `;
+      productGrid.replaceChildren();
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No matching products found.";
+        productGrid.appendChild(empty);
+        return;
+      }
+
+      list.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("div");
+        img.className = "card-img";
+        img.textContent = p.icon;
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = p.name;
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = `$${p.priceUsd} USD`;
+
+        const piPrice = document.createElement("div");
+        piPrice.className = "pi-price";
+        piPrice.textContent = `≈ ${p.pricePi} π`;
+
+        const escrow = document.createElement("div");
+        escrow.className = "escrow-tag";
+        escrow.textContent = "Escrow Protected";
+
+        const buyBtn = document.createElement("button");
+        buyBtn.type = "button";
+        buyBtn.className = "btn-buy";
+        buyBtn.textContent = "Buy / Pay with QR";
+        buyBtn.addEventListener("click", () => openCheckout(p.id));
+
+        body.append(title, price, piPrice, escrow, buyBtn);
+        card.append(img, body);
+        productGrid.appendChild(card);
       });
     }
 
     function filterProducts() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter((p) => p.name.toLowerCase().includes(q));
       renderProducts(filtered);
     }
 
-    function connectPi() {
-      alert("Pi Wallet integration ready! Open inside Pi Browser for live authentication.");
+    function openCheckout(id) {
+      currentProduct = products.find((p) => p.id === id);
+      if (!currentProduct) return;
+      document.getElementById("modalTitle").textContent = currentProduct.name;
+      document.getElementById("modalPrice").textContent = `$${currentProduct.priceUsd} USD / ${currentProduct.pricePi} π`;
+      checkoutModal.classList.add("open");
+      checkoutModal.setAttribute("aria-hidden", "false");
     }
 
-    function openCheckout(id) {
-      currentProduct = products.find(p => p.id === id);
-      document.getElementById("modalTitle").innerText = currentProduct.name;
-      document.getElementById("modalPrice").innerText = `$${currentProduct.priceUsd} USD / ${currentProduct.pricePi} π`;
-      document.getElementById("checkoutModal").style.display = "flex";
+    function closeCheckout() {
+      checkoutModal.classList.remove("open");
+      checkoutModal.setAttribute("aria-hidden", "true");
     }
 
     function openCart() {
-      alert("Items in cart: " + cartCount);
-    }
+      const list = document.getElementById("cartList");
+      const emptyMsg = document.getElementById("cartEmptyMsg");
+      list.replaceChildren();
 
-    function closeModal() {
-      document.getElementById("checkoutModal").style.display = "none";
-    }
-
-    function selectPay(el, method) {
-      document.querySelectorAll(".pay-option").forEach(btn => btn.classList.remove("active"));
-      el.classList.add("active");
-      selectedPayment = method;
-      const qrText = document.getElementById("qrInstruction");
-      if (method === "Pi Network") {
-        qrText.innerText = "Scan QR with Pi Browser to lock funds in Escrow";
-      } else if (method === "Mobile Money") {
-        qrText.innerText = "Scan QR with Mobile Money app to complete Escrow deposit";
+      if (!orders.length) {
+        emptyMsg.style.display = "block";
       } else {
-        qrText.innerText = "Show this QR code to the delivery agent upon Cash payment";
+        emptyMsg.style.display = "none";
+        orders.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "cart-item";
+          const left = document.createElement("span");
+          left.textContent = `${item.name} (${item.method})`;
+          const right = document.createElement("strong");
+          right.textContent = "Escrow";
+          li.append(left, right);
+          list.appendChild(li);
+        });
       }
+
+      cartModal.classList.add("open");
+      cartModal.setAttribute("aria-hidden", "false");
     }
 
-    function confirmOrder() {
-      cartCount++;
-      document.getElementById("cartCount").innerText = cartCount;
-      alert(`Order placed for "${currentProduct.name}" via ${selectedPayment}.\nStatus: Held securely in Escrow.`);
-      closeModal();
+    function closeCart() {
+      cartModal.classList.remove("open");
+      cartModal.setAttribute("aria-hidden", "true");
     }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      filterProducts();
+    });
+    searchInput.addEventListener("input", filterProducts);
+
+    document.getElementById("walletBtn").addEventListener("click", () => {
+      walletConnected = !walletConnected;
+      document.getElementById("walletBtn").textContent = walletConnected ? "Pi Wallet Connected" : "Connect Pi Wallet";
+      showStatus(
+        walletConnected
+          ? "Pi Wallet session marked ready for Pi Browser verification."
+          : "Pi Wallet disconnected."
+      );
+    });
+
+    document.getElementById("cartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    document.getElementById("statusDismiss").addEventListener("click", () => statusBanner.classList.remove("show"));
+
+    checkoutModal.addEventListener("click", (e) => {
+      if (e.target === checkoutModal) closeCheckout();
+    });
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) closeCart();
+    });
+
+    document.querySelectorAll(".pay-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pay-option").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPayment = btn.dataset.method;
+        const qrText = document.getElementById("qrInstruction");
+        if (selectedPayment === "Pi Network") {
+          qrText.textContent = "Scan QR with Pi Browser to lock funds in Escrow";
+        } else if (selectedPayment === "Mobile Money") {
+          qrText.textContent = "Scan QR with Mobile Money app to complete Escrow deposit";
+        } else {
+          qrText.textContent = "Show this QR code to the delivery agent upon Cash payment";
+        }
+      });
+    });
+
+    document.getElementById("confirmOrderBtn").addEventListener("click", () => {
+      if (!currentProduct) return;
+      orders.push({ name: currentProduct.name, method: selectedPayment });
+      document.getElementById("cartCount").textContent = String(orders.length);
+      showStatus(`Order placed for "${currentProduct.name}" via ${selectedPayment} — held in Escrow.`);
+      closeCheckout();
+    });
 
     renderProducts(products);
   </script>
 </body>
 </html>
-element.style {
-}
-html {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-}
-html {
-    --mat-focus-indicator-border-width: 1px;
-    --mat-focus-indicator-border-color: var(--mat-sys-secondary, black);
-    --mat-focus-indicator-display: block;
-    --mat-focus-indicator-fallback-border-style: none;
-}
-html {
-    --mat-sys-on-surface: initial;
-}
-html[Attributes Style] {
-    -webkit-locale: "fr";
-    direction: ltr;
-}
-user agent stylesheet
-[dir="ltr" i] {
-    unicode-bidi: isolate;
-}
-user agent stylesheet
-:root {
-    view-transition-name: root;
-}
-user agent stylesheet
-html {
-    display: block;
-}
-@media (pointer: fine) {
-    ::-webkit-scrollbar, ::-webkit-scrollbar-corner {
-        background: transparent;
-        height: 12px;
-        width: 12px;
-    }
-}
-@media (pointer: fine) {
-    ::-webkit-scrollbar-button {
-        height: 0;
-        width: 0;
-    }
-}
-@media (pointer: fine) {
-    ::-webkit-scrollbar, ::-webkit-scrollbar-corner {
-        background: transparent;
-        height: 12px;
-        width: 12px;
-    }
-}
-@media (pointer: fine) {
-    ::-webkit-scrollbar-thumb {
-        background: content-box transparent;
-        border: 2px solid transparent;
-        border-radius: var(--gem-sys-shape--corner-full);
-        min-height: 48px;
-        min-width: 48px;
-    }
-}
-<style>
---lm-glow-body-base {
-    syntax: "<color>";
-    inherits: false;
-    initial-value: transparent;
-}
-<style>
---lm-glow-body-mid {
-    syntax: "<color>";
-    inherits: false;
-    initial-value: transparent;
-}
