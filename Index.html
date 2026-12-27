@@ -185,4 +185,367 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 6px 0
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none !important; }
+
+    nav.bottom-nav-container#nalagBottomNav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+
+    .nav-item.active { color: var(--brand-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="nalag-header">
+    <div class="header-top">
+      <div class="brand">
+        <i class="fa-solid fa-globe"></i>
+        <span>NALA-G Hub Market</span>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="rn">RN</option>
+          <option value="bem">BEM</option>
+        </select>
+        <select id="currencySelect" aria-label="Currency">
+          <option value="PI_GCV">Pi (GCV)</option>
+          <option value="USD">USD ($)</option>
+          <option value="USDT">USDT</option>
+          <option value="ZMW">ZMW (K)</option>
+          <option value="BIF">BIF (FBu)</option>
+        </select>
+        <button class="chip" id="piAuthBtn" type="button">
+          <i class="fa-solid fa-circle-nodes"></i> <span id="piAuthLabel">Connect Pi</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Search global suppliers, electronics, agro, Pi merchants..." />
+    </div>
+  </header>
+
+  <main id="app-content">
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1 id="heroTitle">Global B2B &amp; Pi Escrow Marketplace</h1>
+        <p id="heroSubtitle">Trade across borders with escrow protection, mobile money, and multi-currency conversion.</p>
+        <div class="hero-badges">
+          <span><i class="fa-solid fa-shield-halved"></i> Escrow Protected</span>
+          <span><i class="fa-solid fa-qrcode"></i> QR Pay Ready</span>
+          <span><i class="fa-solid fa-mobile-screen-button"></i> Mobile Money</span>
+          <span id="piStatusBadge">Pi SDK: Checking...</span>
+        </div>
+      </div>
+
+      <div class="cat-strip" id="categoryStrip"></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="view-categories" class="view hidden panel">
+      <h2>Global Categories</h2>
+      <p class="meta">Select a trade corridor or product line to filter listings.</p>
+      <div class="grid" id="categoryCards"></div>
+    </section>
+
+    <section id="view-scan" class="view hidden panel">
+      <h2>QR Code &amp; Merchant Pay</h2>
+      <p class="meta">Scan a verified NALA-G Hub Market seller QR or enter an escrow invoice ID.</p>
+      <input id="qrInput" type="text" placeholder="Enter Seller ID / Invoice (e.g. NLG-ESC-104)" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+      <button class="btn-primary" id="verifyQrBtn" type="button">Verify Escrow Invoice</button>
+      <p id="qrResult" class="meta"></p>
+    </section>
+
+    <section id="view-cart" class="view hidden panel">
+      <h2>Escrow Cart</h2>
+      <div id="cartItems" class="meta">Your cart is empty.</div>
+      <strong id="cartTotal">Total: 0</strong>
+
+      <label class="meta" for="paymentMethodSelect">Payment &amp; Escrow Method</label>
+      <select id="paymentMethodSelect" style="padding:10px;border-radius:10px;border:1px solid var(--border);">
+        <option value="PI_ESCROW">Pi Network SDK (Escrow Payment)</option>
+        <option value="MOBILE_MONEY">Mobile Money Escrow (Order API)</option>
+        <option value="USDT_ESCROW">USDT Escrow (Order API)</option>
+      </select>
+
+      <button class="btn-primary" id="checkoutBtn" type="button">Lock Funds in Escrow</button>
+      <p id="checkoutStatus" class="meta"></p>
+    </section>
+
+    <section id="view-wallet" class="view hidden panel">
+      <h2>Multi-Currency Wallet</h2>
+      <p class="meta">Displays converted balances for Pi (GCV reference), USD, USDT, ZMW, and BIF.</p>
+      <div id="walletSummary" class="card"></div>
+      <button class="btn-secondary" id="refreshRatesBtn" type="button">Sync Live Rates API</button>
+    </section>
+
+    <section id="view-account" class="view hidden panel">
+      <h2>My NalaG — Trade &amp; Pi Readiness</h2>
+      <p class="meta">Domain: <code>nala-g-hub-market-2.naragiwubuntuismael303.workers.dev</code></p>
+      <p class="meta">Keep <code>validation-key.txt</code> at your site root when connecting Pi Portal.</p>
+      <p class="meta" id="piUserInfo">Pi User: Not connected</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav-container" id="nalagBottomNav" aria-label="Primary Navigation">
+    <button class="nav-item active" data-target="view-home" type="button"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button class="nav-item" data-target="view-categories" type="button"><i class="fa-solid fa-layer-group"></i><span>Categories</span></button>
+    <button class="nav-item" data-target="view-scan" type="button"><i class="fa-solid fa-qrcode"></i><span>Scan Code</span></button>
+    <button class="nav-item" data-target="view-cart" type="button"><i class="fa-solid fa-cart-shopping"></i><span>Cart (<span id="cartCount">0</span>)</span></button>
+    <button class="nav-item" data-target="view-wallet" type="button"><i class="fa-solid fa-wallet"></i><span>Wallet</span></button>
+    <button class="nav-item" data-target="view-account" type="button"><i class="fa-solid fa-user"></i><span>My NalaG</span></button>
+  </nav>
+
+  <script>
+    const NALAG_CONFIG = {
+      apiBaseUrl: window.location.origin,
+      endpoints: {
+        createOrder: "/api/orders",
+        piApprove: "/api/pi/approve",
+        piComplete: "/api/pi/complete",
+        rates: "/api/rates"
+      },
+      pi: {
+        version: "2.0",
+        sandbox: true // Shiraho false mu gihe uri kuri Production Pi Browser
+      },
+      allowOfflineFallback: true,
+      cartStorageKey: "nalag_cart_v1"
+    };
+
+    let RATES_FROM_USD = {
+      USD: { symbol: "$", rate: 1, label: "USD" },
+      USDT: { symbol: "USDT ", rate: 1, label: "USDT" },
+      ZMW: { symbol: "K", rate: 27, label: "ZMW" },
+      BIF: { symbol: "FBu ", rate: 2950, label: "BIF" },
+      PI_GCV: { symbol: "π ", rate: 1 / 314159, label: "Pi (GCV)" }
+    };
+
+    const I18N = {
+      en: {
+        title: "Global B2B & Pi Escrow Marketplace",
+        sub: "Trade across borders with escrow protection, mobile money, and multi-currency conversion.",
+        search: "Search global suppliers, electronics, agro, Pi merchants..."
+      },
+      fr: {
+        title: "Place de marché mondiale B2B & Escrow Pi",
+        sub: "Commerce transfrontalier avec protection escrow, mobile money et conversion multi-devises.",
+        search: "Rechercher fournisseurs, électronique, agro, marchands Pi..."
+      },
+      rn: {
+        title: "Isoko Mpuzamahanga ya NALA-G & Escrow ya Pi",
+        sub: "Dandaza hagati y'ibihugu ufise umutekano wa escrow, mobile money, n'amahinduka y'ifaranga.",
+        search: "Rondera abarangura, ibikoresho, umwimbu, abadandaza ba Pi..."
+      },
+      bem: {
+        title: "Akasaka ka Pa Calo Consi aka NALA-G na Pi Escrow",
+        sub: "Shiteni mu fyalo ifingi no kucingililwa kwa escrow, mobile money, na ukwalula indalama.",
+        search: "Fwayeni abashitisha, ifya magesi, ifya kulima, abashitisha ba Pi..."
+      }
+    };
+
+    const CATEGORIES = ["All", "Electronics", "Agro & Commodities", "Solar & Power", "Textiles"];
+    const PRODUCTS = [
+      { id: 1, name: "Solar Inverter Kit 3kW", cat: "Solar & Power", origin: "China / Zambia", usd: 420, moq: "5 units" },
+      { id: 2, name: "Export Grade Arabica Lots", cat: "Agro & Commodities", origin: "Burundi / East Africa", usd: 180, moq: "50 kg" },
+      { id: 3, name: "Android POS & QR Terminals", cat: "Electronics", origin: "Shenzhen / Global", usd: 95, moq: "10 units" },
+      { id: 4, name: "Kitenge & Woven Trade Rolls", cat: "Textiles", origin: "West & Southern Africa", usd: 120, moq: "20 rolls" }
+    ];
+
+    let activeCategory = "All";
+    let cart = loadCart();
+    let piAuth = null;
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(NALAG_CONFIG.cartStorageKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(NALAG_CONFIG.cartStorageKey, JSON.stringify(cart));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function apiUrl(path) {
+      return `${NALAG_CONFIG.apiBaseUrl.replace(/\/+$/, "")}${path}`;
+    }
+
+    function initPiSdk() {
+      const badge = document.getElementById("piStatusBadge");
+      if (!window.Pi) {
+        badge.textContent = "Pi SDK: Browser Mode (Open in Pi Browser)";
+        return;
+      }
+      try {
+        window.Pi.init({
+          version: NALAG_CONFIG.pi.version,
+          sandbox: NALAG_CONFIG.pi.sandbox
+        });
+        badge.textContent = NALAG_CONFIG.pi.sandbox ? "Pi SDK: Sandbox Ready" : "Pi SDK: Live Ready";
+      } catch (err) {
+        badge.textContent = "Pi SDK: Init Error";
+        console.error(err);
+      }
+    }
+
+    async function authenticatePi() {
+      if (!window.Pi) {
+        throw new Error("Pi SDK is only available inside Pi Browser.");
+      }
+      const scopes = ["username", "payments"];
+      const onIncompletePaymentFound = async (payment) => {
+        await postJson(apiUrl(NALAG_CONFIG.endpoints.piComplete), {
+          paymentId: payment.identifier,
+          txid: payment.transaction && payment.transaction.txid,
+          incompleteRecovery: true
+        });
+      };
+      const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+      piAuth = auth;
+      const username = auth?.user?.username || "PiUser";
+      document.getElementById("piAuthLabel").textContent = `@${username}`;
+      document.getElementById("piUserInfo").textContent = `Pi User: @${username} (Authenticated)`;
+      return auth;
+    }
+
+    async function postJson(url, payload) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status}: ${txt || res.statusText}`);
+      }
+      return res.json().catch(() => ({ ok: true }));
+    }
+
+    async function syncRatesFromApi() {
+      try {
+        const res = await fetch(apiUrl(NALAG_CONFIG.endpoints.rates));
+        if (!res.ok) throw new Error("Rates API unavailable");
+        const data = await res.json();
+        if (data && data.ratesFromUsd) {
+          RATES_FROM_USD = { ...RATES_FROM_USD, ...data.ratesFromUsd };
+          renderProducts();
+          updateCartUI();
+          renderWallet();
+        }
+      } catch {
+        // Aguma ku rates z'intango mu gihe API itarashirwaho
+      }
+    }
+
+    function formatPrice(usdAmount) {
+      const code = document.getElementById("currencySelect").value;
+      const cfg = RATES_FROM_USD[code] || RATES_FROM_USD.USD;
+      const converted = usdAmount * cfg.rate;
+      const formatted = code === "PI_GCV"
+        ? converted.toFixed(6)
+        : converted.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      return `${cfg.symbol}${formatted} ${cfg.label}`;
+    }
+
+    function renderCategories() {
+      const strip = document.getElementById("categoryStrip");
+      const cards = document.getElementById("categoryCards");
+      strip.innerHTML = "";
+      cards.innerHTML = "";
+
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = `cat-btn ${cat === activeCategory ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        };
+        strip.appendChild(btn);
+
+        if (cat !== "All") {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<strong>${cat}</strong><p class="meta">Verified escrow corridors</p>`;
+          card.onclick = () => {
+            activeCategory = cat;
+            switchView("view-home");
+            renderCategories();
+            renderProducts();
+          };
+          cards.appendChild(card);
+        }
+      });
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productGrid");
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "All" || p.cat === activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map((p) => `
+        <article class="card">
+          <div class="meta">${p.cat} • ${p.origin}</div>
+          <h3>${p.name}</h3>
+          <div class="price">${formatPrice(p.usd)}</div>
+          <div class="meta">MOQ: ${p.moq} • Escrow enabled</div>
+          <button class="btn-primary" type="button" onclick="addToCart(${p.id})">Add to Escrow Cart</button>
+        </article>
+      `).join("") || `<p class="meta">No matching listings found.</p>`;
+    }
+
+    window.addToCart = function(id) {
+      const item = PRODUCTS.find((p) => p.id === id);
+      if (!item) return;
+      cart.push(item);
+      saveCart();
+      updateCartUI();
+    };
+
+    window.removeFromCart = function(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    };
+
+    function updateCartUI() {
