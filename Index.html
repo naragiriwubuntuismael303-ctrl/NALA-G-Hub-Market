@@ -1,670 +1,670 @@
  <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NALA-G Hub Market | Global &amp; Pi Network Marketplace</title>
-  <style>
-    :root {
-      --primary: #ff6a00;
-      --primary-dark: #e05d00;
-      --pi-purple: #6b21a8;
-      --dark: #1f2937;
-      --light: #f3f4f6;
-      --white: #ffffff;
-      --success: #16a34a;
-      --border: #e5e7eb;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NALA-G Hub Market</title>
+    <style>
+        :root {
+            --sky-cami: #38BDF8;        /* Cami bleu vif */
+            --sky-soft: #7DD3FC;        /* Ubururu bweranda bwo gufasha */
+            --forest-dark: #0B3D2E;     /* Icatsi c'ishamba kijimye */
+            --forest-border: #1B5E46;   /* Umurongo w'icatsi kijimye */
+            --matte-black: #121212;     /* Black ibenjeye */
+            --matte-card: #1A1A1A;      /* Ikarita y'ibidandazwa */
+            --matte-elevated: #242424;  /* Udukoresho tw'imbere */
+            --accent-gold: #F59E0B;     /* GCV / Escrow highlight */
+            --pi-purple: #9333EA;       /* Pi payment accent */
+            --success: #22C55E;         /* Escrow active */
+            --text-light: #F8FAFC;
+            --text-muted: #B8C4CC;
+            --text-on-blue: #06283D;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
 
-    body {
-      background-color: var(--light);
-      color: var(--dark);
-    }
+        body {
+            background: linear-gradient(180deg, var(--sky-cami) 0%, var(--sky-soft) 55%, var(--sky-cami) 100%);
+            min-height: 100vh;
+            color: var(--text-on-blue);
+            padding-bottom: 84px;
+        }
 
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+        /* Top Header - Forest Green */
+        .top-header {
+            background: var(--forest-dark);
+            color: var(--text-light);
+            padding: 12px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--forest-border);
+            box-shadow: 0 4px 12px rgba(11, 61, 46, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
 
-    .top-bar {
-      background: var(--dark);
-      color: var(--white);
-      font-size: 12px;
-      padding: 6px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+        .brand {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #FFFFFF;
+        }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+        .brand span {
+            color: var(--sky-soft);
+        }
 
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
+        .currency-select {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--forest-border);
+            font-weight: 700;
+            font-size: 12px;
+            outline: none;
+        }
 
-    .logo span {
-      color: var(--pi-purple);
-    }
+        /* Sections */
+        .app-section {
+            display: none;
+            padding: 15px;
+            animation: fadeIn 0.2s ease-in;
+        }
 
-    .search-box {
-      flex: 1;
-      display: flex;
-      min-width: 240px;
-      border: 2px solid var(--primary);
-      border-radius: 24px;
-      overflow: hidden;
-    }
+        .app-section.active {
+            display: block;
+        }
 
-    .search-box input {
-      flex: 1;
-      border: none;
-      padding: 10px 16px;
-      font-size: 14px;
-      outline: none;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .search-box button {
-      background: var(--primary);
-      color: var(--white);
-      border: none;
-      padding: 0 20px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+        /* Search Bar */
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 26px;
+            background: var(--matte-black);
+            color: var(--text-light);
+            border: 1.5px solid var(--forest-dark);
+            margin-bottom: 14px;
+            font-size: 14px;
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
 
-    .nav-actions {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
+        .search-box::placeholder {
+            color: var(--text-muted);
+        }
 
-    .btn-wallet {
-      background: var(--pi-purple);
-      color: var(--white);
-      border: none;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+        /* Banner - Matte Black with Forest & Cami Accent */
+        .banner {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            border: 1px solid var(--forest-border);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
 
-    .cart-btn {
-      background: var(--light);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+        .banner h2 {
+            font-size: 18px;
+            margin-bottom: 6px;
+            color: var(--sky-soft);
+        }
 
-    .hero {
-      max-width: 1200px;
-      margin: 16px auto;
-      padding: 0 16px;
-    }
+        .banner p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
 
-    .hero-card {
-      background: linear-gradient(135deg, #ff6a00 0%, #6b21a8 100%);
-      color: var(--white);
-      border-radius: 12px;
-      padding: 28px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
+        .section-title {
+            margin-bottom: 11px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--forest-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-    .hero-card h1 {
-      font-size: 26px;
-      margin-bottom: 8px;
-    }
+        /* Product Grid - Matte Black Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
 
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
+        .card {
+            background: var(--matte-card);
+            color: var(--text-light);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+            display: flex;
+            flex-direction: column;
+        }
 
-    .badge {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+        .card-img {
+            height: 118px;
+            background: var(--matte-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            position: relative;
+        }
 
-    .container {
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
+        .card-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--forest-dark);
+            color: var(--sky-soft);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 999px;
+            border: 1px solid var(--forest-border);
+        }
 
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
+        .card-body {
+            padding: 11px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
 
-    .card {
-      background: var(--white);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease;
-    }
+        .card-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
-    }
+        .card-price {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
 
-    .card-img {
-      height: 150px;
-      background: #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-    }
+        .btn-add {
+            background: var(--forest-dark);
+            color: #FFFFFF;
+            border: 1px solid var(--forest-border);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
 
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+        .btn-add:active {
+            transform: scale(0.98);
+        }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
+        /* Categories List */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
 
-    .price {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-    }
+        .cat-item {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 18px 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid var(--forest-border);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+        }
 
-    .pi-price {
-      font-size: 13px;
-      color: var(--pi-purple);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+        /* Messenger */
+        .chat-box {
+            background: var(--matte-black);
+            color: var(--text-light);
+            border-radius: 14px;
+            padding: 13px;
+            height: 350px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            border: 1px solid var(--forest-border);
+            display: flex;
+            flex-direction: column;
+        }
 
-    .escrow-tag {
-      font-size: 11px;
-      color: var(--success);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
+        .msg {
+            padding: 9px 13px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            max-width: 82%;
+            font-size: 13px;
+            line-height: 1.4;
+        }
 
-    .btn-buy {
-      margin-top: auto;
-      background: var(--primary);
-      color: var(--white);
-      border: none;
-      padding: 9px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+        .msg.seller {
+            background: var(--matte-elevated);
+            color: var(--text-light);
+            align-self: flex-start;
+            border-left: 3px solid var(--sky-cami);
+        }
 
-    .btn-buy:hover {
-      background: var(--primary-dark);
-    }
+        .msg.user {
+            background: var(--forest-dark);
+            color: #FFFFFF;
+            margin-left: auto;
+            border: 1px solid var(--forest-border);
+        }
 
-    .empty-state {
-      grid-column: 1 / -1;
-      background: var(--white);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      text-align: center;
-      color: #6b7280;
-    }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+        }
 
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+        .chat-input {
+            flex: 1;
+            padding: 11px 14px;
+            border-radius: 22px;
+            background: var(--matte-black);
+            color: var(--text-light);
+            border: 1px solid var(--forest-border);
+            outline: none;
+        }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+        .btn-send {
+            background: var(--forest-dark);
+            color: #FFFFFF;
+            border: 1px solid var(--forest-border);
+            padding: 0 18px;
+            border-radius: 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
-    .modal {
-      background: var(--white);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 440px;
-      padding: 20px;
-      position: relative;
-    }
+        /* Cart */
+        .cart-item {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 13px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    .modal-close {
-      position: absolute;
-      right: 16px;
-      top: 14px;
-      border: none;
-      background: none;
-      font-size: 20px;
-      cursor: pointer;
-    }
+        .checkout-box {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 16px;
+            border-radius: 14px;
+            margin-top: 14px;
+            border: 1px solid var(--forest-border);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
 
-    .payment-methods {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
+        .btn-checkout {
+            width: 100%;
+            background: var(--pi-purple);
+            color: #FFFFFF;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-top: 12px;
+            cursor: pointer;
+        }
 
-    .pay-option {
-      border: 2px solid var(--border);
-      background: var(--white);
-      border-radius: 8px;
-      padding: 10px 6px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        /* Profile / My Nala-G */
+        .profile-card {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--forest-border);
+        }
 
-    .pay-option.active {
-      border-color: var(--pi-purple);
-      background: #f3e8ff;
-      color: var(--pi-purple);
-    }
+        .profile-card h3 {
+            color: var(--sky-soft);
+        }
 
-    .qr-box {
-      background: var(--light);
-      border: 1px dashed #9ca3af;
-      border-radius: 8px;
-      padding: 14px;
-      text-align: center;
-      margin: 12px 0;
-    }
+        .menu-item {
+            background: var(--matte-black);
+            color: var(--text-light);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-    .qr-placeholder {
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 8px;
-      background: repeating-linear-gradient(
-        45deg,
-        #111827,
-        #111827 6px,
-        #ffffff 6px,
-        #ffffff 12px
-      );
-      border: 6px solid #111827;
-      border-radius: 4px;
-    }
+        .badge {
+            background: var(--success);
+            color: #062814;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
 
-    .escrow-notice {
-      background: #dcfce7;
-      color: #166534;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
+        /* Bottom Navigation Bar - Forest Green */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 68px;
+            background: var(--forest-dark);
+            border-top: 2px solid var(--forest-border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -4px 14px rgba(11, 61, 46, 0.35);
+        }
 
-    .cart-list {
-      list-style: none;
-      margin: 12px 0;
-      max-height: 220px;
-      overflow-y: auto;
-    }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #B7D5C8;
+            cursor: pointer;
+            flex: 1;
+            padding: 6px 0;
+        }
 
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
+        .nav-item .icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
 
-    .status-banner {
-      max-width: 1200px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-      display: none;
-    }
+        .nav-item.active {
+            color: var(--sky-soft);
+            font-weight: 800;
+        }
 
-    .status-banner.show {
-      display: block;
-    }
-
-    .status-inner {
-      background: #eef2ff;
-      color: #312e81;
-      border: 1px solid #c7d2fe;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 12px;
-      color: #6b7280;
-      margin-top: 32px;
-      border-top: 1px solid var(--border);
-      background: var(--white);
-    }
-  </style>
+        .cart-badge {
+            background: var(--accent-gold);
+            color: var(--matte-black);
+            font-size: 10px;
+            font-weight: 800;
+            border-radius: 50%;
+            padding: 1px 5px;
+            margin-left: 3px;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="top-bar">
-      <span>Escrow Protection Active on All Orders</span>
-      <span>Pi Mainnet Ready</span>
-    </div>
-    <div class="nav-container">
-      <a href="#" class="logo">NALA-G <span>Hub Market</span></a>
-      <form class="search-box" id="searchForm">
-        <input type="text" id="searchInput" placeholder="Search products, electronics, fashion..." autocomplete="off" />
-        <button type="submit">Search</button>
-      </form>
-      <div class="nav-actions">
-        <button type="button" class="btn-wallet" id="walletBtn">Connect Pi Wallet</button>
-        <button type="button" class="cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
-      </div>
-    </div>
-  </header>
 
-  <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
-    <div class="status-inner">
-      <span id="statusText"></span>
-      <button type="button" id="statusDismiss" style="border:none;background:none;font-weight:700;cursor:pointer;">×</button>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="brand">NALA-G <span>Hub</span></div>
+        <select id="currency" class="currency-select" onchange="updateCurrency()">
+            <option value="PI">π Pi (GCV)</option>
+            <option value="USD">$ USD</option>
+            <option value="USDT">₮ USDT</option>
+        </select>
     </div>
-  </div>
 
-  <section class="hero">
-    <div class="hero-card">
-      <div>
-        <h1>Shop Smarter with Escrow &amp; QR Payments</h1>
-        <p>Pay securely using Pi Network, Mobile Money, or Cash on Delivery.</p>
-        <div class="badges">
-          <span class="badge">Pi Network</span>
-          <span class="badge">Mobile Money</span>
-          <span class="badge">Cash</span>
-          <span class="badge">QR Scan</span>
+    <!-- 1. HOME SECTION -->
+    <div id="home" class="app-section active">
+        <input type="text" id="search-input" class="search-box" placeholder="Search products on NALA-G Hub..." oninput="filterProducts()">
+        <div class="banner">
+            <h2>Pay Securely with Pi & Escrow</h2>
+            <p>Global Marketplace • Fast Delivery • Verified Sellers</p>
         </div>
-      </div>
+        <div class="section-title">
+            <span>🔥 Featured Deals</span>
+            <span id="product-count" style="font-size: 12px;">6 items</span>
+        </div>
+        <div class="grid" id="product-list"></div>
     </div>
-  </section>
 
-  <main class="container">
-    <div class="section-title">Featured Products</div>
-    <div class="grid" id="productGrid"></div>
-  </main>
-
-  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
-    <div class="modal">
-      <button type="button" class="modal-close" id="closeCheckout" aria-label="Close">×</button>
-      <h3 id="modalTitle">Checkout</h3>
-      <p id="modalPrice" style="margin-top:4px; font-weight:700; color:#ff6a00;"></p>
-
-      <div class="payment-methods" role="group" aria-label="Payment methods">
-        <button type="button" class="pay-option active" data-method="Pi Network">Pi Pay</button>
-        <button type="button" class="pay-option" data-method="Mobile Money">MoMo</button>
-        <button type="button" class="pay-option" data-method="Cash">Cash</button>
-      </div>
-
-      <div class="qr-box">
-        <div class="qr-placeholder" aria-hidden="true"></div>
-        <p id="qrInstruction" style="font-size:12px; font-weight:600;">Scan QR with Pi Browser to lock funds in Escrow</p>
-      </div>
-
-      <div class="escrow-notice">
-        <strong>Escrow Active:</strong> Payment is held safely and released to the seller only after you confirm delivery.
-      </div>
-
-      <button type="button" class="btn-buy" id="confirmOrderBtn" style="width:100%;">Confirm &amp; Hold in Escrow</button>
+    <!-- 2. CATEGORIES SECTION -->
+    <div id="categories" class="app-section">
+        <div class="section-title"><span>All Categories</span></div>
+        <div class="cat-grid">
+            <div class="cat-item" onclick="filterByCategory('Electronics')">📱 Electronics</div>
+            <div class="cat-item" onclick="filterByCategory('Audio')">🎧 Music & Audio</div>
+            <div class="cat-item" onclick="filterByCategory('Fashion')">👕 Fashion & Style</div>
+            <div class="cat-item" onclick="filterByCategory('Home')">🏠 Home & Kitchen</div>
+            <div class="cat-item" onclick="filterByCategory('Energy')">💡 Solar & Energy</div>
+            <div class="cat-item" onclick="filterByCategory('All')">✨ View All</div>
+        </div>
     </div>
-  </div>
 
-  <div class="modal-overlay" id="cartModal" aria-hidden="true">
-    <div class="modal">
-      <button type="button" class="modal-close" id="closeCart" aria-label="Close">×</button>
-      <h3>Escrow Orders &amp; Cart</h3>
-      <ul class="cart-list" id="cartList"></ul>
-      <p id="cartEmptyMsg" style="font-size:13px;color:#6b7280;">No orders placed yet.</p>
+    <!-- 3. MESSENGER SECTION -->
+    <div id="messenger" class="app-section">
+        <div class="section-title"><span>Seller Chat</span></div>
+        <div class="chat-box" id="chat-box">
+            <div class="msg seller">Muraho! Ni ikihe gicuruzwa ushaka kumenya muri NALA-G Hub?</div>
+        </div>
+        <div class="chat-input-row">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Write a message...">
+            <button class="btn-send" onclick="sendMessage()">Send</button>
+        </div>
     </div>
-  </div>
 
-  <footer>
-    © 2026 NALA-G Hub Market • Secure E-Commerce with Pi Network, Mobile Money &amp; Cash Escrow
-  </footer>
+    <!-- 4. CART SECTION -->
+    <div id="cart" class="app-section">
+        <div class="section-title"><span>Your Cart</span></div>
+        <div id="cart-items">
+            <p style="color: var(--forest-dark); font-size: 14px; font-weight: 600;">Your cart is empty.</p>
+        </div>
+        <div class="checkout-box">
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px;">
+                <span>Total:</span>
+                <span id="cart-total" style="color: var(--accent-gold);">0.00 π</span>
+            </div>
+            <p style="font-size:12px; color:var(--success); margin-top:8px;">
+                🛡️ Protected by NALA-G Escrow
+            </p>
+            <button class="btn-checkout" onclick="checkout()">Proceed to Pay (QR / Pi / Mobile Money)</button>
+        </div>
+    </div>
 
-  <script>
-    const products = [
-      { id: 1, name: "Wireless Bluetooth Headphones", priceUsd: 25, pricePi: 0.85, icon: "🎧" },
-      { id: 2, name: "Solar Power Bank 20,000mAh", priceUsd: 35, pricePi: 1.20, icon: "🔋" },
-      { id: 3, name: "Smart LED Watch Pro", priceUsd: 40, pricePi: 1.35, icon: "⌚" },
-      { id: 4, name: "Studio Condenser Microphone", priceUsd: 55, pricePi: 1.85, icon: "🎙️" }
-    ];
+    <!-- 5. MY NALA-G (PROFILE) SECTION -->
+    <div id="profile" class="app-section">
+        <div class="profile-card">
+            <h3>My NALA-G Account</h3>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Pi Network Verified Buyer • Escrow Active</p>
+        </div>
+        <div class="menu-item"><span>📦 My Orders (Pending / Shipped)</span> <span>›</span></div>
+        <div class="menu-item"><span>🛡️ Escrow Protection Status</span> <span class="badge">Active</span></div>
+        <div class="menu-item"><span>💳 Connected Pi Wallet / QR</span> <span>›</span></div>
+        <div class="menu-item"><span>⚙️ Settings & Currency</span> <span>›</span></div>
+    </div>
 
-    const orders = [];
-    let selectedPayment = "Pi Network";
-    let currentProduct = null;
-    let walletConnected = false;
+    <!-- BOTTOM NAVIGATION BAR -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="openTab('home', this)">
+            <div class="icon">🏠</div>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="openTab('categories', this)">
+            <div class="icon">📂</div>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="openTab('messenger', this)">
+            <div class="icon">💬</div>
+            <span>Messenger</span>
+        </div>
+        <div class="nav-item" onclick="openTab('cart', this)">
+            <div class="icon">🛒</div>
+            <span>Cart<span id="cart-count" class="cart-badge">0</span></span>
+        </div>
+        <div class="nav-item" onclick="openTab('profile', this)">
+            <div class="icon">👤</div>
+            <span>My Nala-G</span>
+        </div>
+    </div>
 
-    const productGrid = document.getElementById("productGrid");
-    const searchForm = document.getElementById("searchForm");
-    const searchInput = document.getElementById("searchInput");
-    const checkoutModal = document.getElementById("checkoutModal");
-    const cartModal = document.getElementById("cartModal");
-    const statusBanner = document.getElementById("statusBanner");
-    const statusText = document.getElementById("statusText");
+    <script>
+        const products = [
+            { id: 1, name: "Studio Monitor Headphones", category: "Audio", tag: "TOP PICK", meta: "Escrow • Global Ship", usd: 68, emoji: "🎧" },
+            { id: 2, name: "Smart Watch AMOLED Pro", category: "Electronics", tag: "HOT", meta: "Waterproof • 14d Battery", usd: 54, emoji: "⌚" },
+            { id: 3, name: "Flagship 5G Smartphone", category: "Electronics", tag: "VERIFIED", meta: "256GB • Dual SIM", usd: 240, emoji: "📱" },
+            { id: 4, name: "Solar Floodlight 200W", category: "Energy", tag: "ECO", meta: "Auto Sensor • IP66", usd: 36, emoji: "💡" },
+            { id: 5, name: "Streetwear Jacket Edition", category: "Fashion", tag: "NEW", meta: "Heavy Cotton • Unisex", usd: 42, emoji: "🧥" },
+            { id: 6, name: "Portable Espresso Maker", category: "Home", tag: "BESTSELLER", meta: "USB-C • Travel Ready", usd: 49, emoji: "☕" }
+        ];
 
-    function showStatus(msg) {
-      statusText.textContent = msg;
-      statusBanner.classList.add("show");
-    }
+        let cart = [];
+        let currency = "PI";
+        let activeCategory = "All";
 
-    function renderProducts(list) {
-      productGrid.replaceChildren();
-      if (!list.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "No matching products found.";
-        productGrid.appendChild(empty);
-        return;
-      }
-
-      list.forEach((p) => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const img = document.createElement("div");
-        img.className = "card-img";
-        img.textContent = p.icon;
-
-        const body = document.createElement("div");
-        body.className = "card-body";
-
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = p.name;
-
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = `$${p.priceUsd} USD`;
-
-        const piPrice = document.createElement("div");
-        piPrice.className = "pi-price";
-        piPrice.textContent = `≈ ${p.pricePi} π`;
-
-        const escrow = document.createElement("div");
-        escrow.className = "escrow-tag";
-        escrow.textContent = "Escrow Protected";
-
-        const buyBtn = document.createElement("button");
-        buyBtn.type = "button";
-        buyBtn.className = "btn-buy";
-        buyBtn.textContent = "Buy / Pay with QR";
-        buyBtn.addEventListener("click", () => openCheckout(p.id));
-
-        body.append(title, price, piPrice, escrow, buyBtn);
-        card.append(img, body);
-        productGrid.appendChild(card);
-      });
-    }
-
-    function filterProducts() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = products.filter((p) => p.name.toLowerCase().includes(q));
-      renderProducts(filtered);
-    }
-
-    function openCheckout(id) {
-      currentProduct = products.find((p) => p.id === id);
-      if (!currentProduct) return;
-      document.getElementById("modalTitle").textContent = currentProduct.name;
-      document.getElementById("modalPrice").textContent = `$${currentProduct.priceUsd} USD / ${currentProduct.pricePi} π`;
-      checkoutModal.classList.add("open");
-      checkoutModal.setAttribute("aria-hidden", "false");
-    }
-
-    function closeCheckout() {
-      checkoutModal.classList.remove("open");
-      checkoutModal.setAttribute("aria-hidden", "true");
-    }
-
-    function openCart() {
-      const list = document.getElementById("cartList");
-      const emptyMsg = document.getElementById("cartEmptyMsg");
-      list.replaceChildren();
-
-      if (!orders.length) {
-        emptyMsg.style.display = "block";
-      } else {
-        emptyMsg.style.display = "none";
-        orders.forEach((item) => {
-          const li = document.createElement("li");
-          li.className = "cart-item";
-          const left = document.createElement("span");
-          left.textContent = `${item.name} (${item.method})`;
-          const right = document.createElement("strong");
-          right.textContent = "Escrow";
-          li.append(left, right);
-          list.appendChild(li);
-        });
-      }
-
-      cartModal.classList.add("open");
-      cartModal.setAttribute("aria-hidden", "false");
-    }
-
-    function closeCart() {
-      cartModal.classList.remove("open");
-      cartModal.setAttribute("aria-hidden", "true");
-    }
-
-    searchForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      filterProducts();
-    });
-    searchInput.addEventListener("input", filterProducts);
-
-    document.getElementById("walletBtn").addEventListener("click", () => {
-      walletConnected = !walletConnected;
-      document.getElementById("walletBtn").textContent = walletConnected ? "Pi Wallet Connected" : "Connect Pi Wallet";
-      showStatus(
-        walletConnected
-          ? "Pi Wallet session marked ready for Pi Browser verification."
-          : "Pi Wallet disconnected."
-      );
-    });
-
-    document.getElementById("cartBtn").addEventListener("click", openCart);
-    document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
-    document.getElementById("closeCart").addEventListener("click", closeCart);
-    document.getElementById("statusDismiss").addEventListener("click", () => statusBanner.classList.remove("show"));
-
-    checkoutModal.addEventListener("click", (e) => {
-      if (e.target === checkoutModal) closeCheckout();
-    });
-    cartModal.addEventListener("click", (e) => {
-      if (e.target === cartModal) closeCart();
-    });
-
-    document.querySelectorAll(".pay-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".pay-option").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedPayment = btn.dataset.method;
-        const qrText = document.getElementById("qrInstruction");
-        if (selectedPayment === "Pi Network") {
-          qrText.textContent = "Scan QR with Pi Browser to lock funds in Escrow";
-        } else if (selectedPayment === "Mobile Money") {
-          qrText.textContent = "Scan QR with Mobile Money app to complete Escrow deposit";
-        } else {
-          qrText.textContent = "Show this QR code to the delivery agent upon Cash payment";
+        function formatPrice(usd) {
+            if (currency === "PI") return (usd / 10).toFixed(2) + " π";
+            if (currency === "USDT") return usd.toFixed(2) + " USDT";
+            return "$" + usd.toFixed(2);
         }
-      });
-    });
 
-    document.getElementById("confirmOrderBtn").addEventListener("click", () => {
-      if (!currentProduct) return;
-      orders.push({ name: currentProduct.name, method: selectedPayment });
-      document.getElementById("cartCount").textContent = String(orders.length);
-      showStatus(`Order placed for "${currentProduct.name}" via ${selectedPayment} — held in Escrow.`);
-      closeCheckout();
-    });
+        function getFilteredProducts() {
+            const q = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
+            return products.filter(p => {
+                const matchCat = activeCategory === "All" || p.category === activeCategory;
+                const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+        }
 
-    renderProducts(products);
-  </script>
+        function renderProducts() {
+            const list = getFilteredProducts();
+            const container = document.getElementById("product-list");
+            const countEl = document.getElementById("product-count");
+            if (countEl) countEl.textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="card" style="grid-column: 1 / -1; padding: 18px; text-align:center;">No products found for "${activeCategory}".</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(p => `
+                <div class="card">
+                    <div class="card-img">
+                        <span class="card-tag">${p.tag}</span>
+                        ${p.emoji}
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-title">${p.name}</div>
+                            <div class="card-meta">${p.meta}</div>
+                        </div>
+                        <div>
+                            <div class="card-price">${formatPrice(p.usd)}</div>
+                            <button class="btn-add" onclick="addToCart(${p.id})">+ Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function filterProducts() {
+            renderProducts();
+        }
+
+        function filterByCategory(cat) {
+            activeCategory = cat;
+            renderProducts();
+            const homeNav = document.querySelectorAll(".nav-item")[0];
+            openTab("home", homeNav);
+        }
+
+        function updateCurrency() {
+            currency = document.getElementById("currency").value;
+            renderProducts();
+            renderCart();
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            cart.push(prod);
+            document.getElementById("cart-count").innerText = cart.length;
+            renderCart();
+            alert(prod.name + " added to Cart!");
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cart-items");
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--forest-dark); font-size: 14px; font-weight: 600;">Your cart is empty.</p>';
+                document.getElementById("cart-total").innerText = formatPrice(0);
+                return;
+            }
+            let totalUsd = 0;
+            container.innerHTML = cart.map(item => {
+                totalUsd += item.usd;
+                return `
+                    <div class="cart-item">
+                        <span>${item.emoji} ${item.name}</span>
+                        <span style="font-weight:800; color:var(--accent-gold);">${formatPrice(item.usd)}</span>
+                    </div>
+                `;
+            }).join("");
+            document.getElementById("cart-total").innerText = formatPrice(totalUsd);
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("Your cart is empty!");
+            alert("Proceeding to NALA-G Escrow Payment in " + currency + "!\n(Funds held safely until delivery is confirmed.)");
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            const box = document.getElementById("chat-box");
+            box.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg seller">Murakoze! Tugiye kugufasha vuba kuri ico gicuruzwa.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+
+        function openTab(tabId, element) {
+            document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (element) element.classList.add('active');
+        }
+
+        renderProducts();
+    </script>
 </body>
 </html>
