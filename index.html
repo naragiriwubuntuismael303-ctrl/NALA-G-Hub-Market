@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NALA-G Hub Market</title>
+    <style>
+        :root {
+            --primary: #FF6600; /* Alibaba-style Orange */
+            --dark: #1E1E2C;
+            --light: #F4F5F7;
+            --white: #FFFFFF;
+            --pi-purple: #6A1B9A;
+            --success: #28A745;
+            --text: #333333;
+            --muted: #777777;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--light); color: var(--text); padding-bottom: 75px; }
+
+        /* Top Header */
+        .top-header {
+            background: var(--white); padding: 12px 15px; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: space-between;
+        }
+        .brand { font-size: 18px; font-weight: 800; color: var(--primary); }
+        .brand span { color: var(--pi-purple); }
+        .currency-select {
+            padding: 5px 8px; border-radius: 6px; border: 1px solid #ddd; font-weight: 600; font-size: 12px;
+        }
+
+        /* Sections */
+        .app-section { display: none; padding: 15px; animation: fadeIn 0.2s ease-in; }
+        .app-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Search Bar */
+        .search-box {
+            width: 100%; padding: 10px 14px; border-radius: 25px; border: 1px solid var(--primary);
+            margin-bottom: 15px; font-size: 14px; outline: none;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, var(--primary), #FF9933); color: white;
+            padding: 18px; border-radius: 12px; margin-bottom: 15px;
+        }
+        .banner h2 { font-size: 18px; margin-bottom: 5px; }
+        .banner p { font-size: 13px; opacity: 0.95; }
+
+        /* Product Grid */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .card {
+            background: var(--white); border-radius: 10px; overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column;
+        }
+        .card-img {
+            height: 120px; background: #eee; display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+        }
+        .card-body { padding: 10px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .card-price { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+        .btn-add {
+            background: var(--primary); color: white; border: none; padding: 7px; border-radius: 6px;
+            font-size: 12px; font-weight: 600; cursor: pointer; width: 100%;
+        }
+
+        /* Categories List */
+        .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .cat-item {
+            background: var(--white); padding: 15px; border-radius: 10px; text-align: center;
+            font-weight: 600; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        /* Messenger */
+        .chat-box { background: var(--white); border-radius: 10px; padding: 12px; height: 340px; overflow-y: auto; margin-bottom: 10px; }
+        .msg { padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; max-width: 80%; font-size: 13px; }
+        .msg.seller { background: #F1F1F1; align-self: flex-start; }
+        .msg.user { background: var(--primary); color: white; margin-left: auto; }
+        .chat-input-row { display: flex; gap: 8px; }
+        .chat-input { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #ccc; outline: none; }
+        .btn-send { background: var(--pi-purple); color: white; border: none; padding: 0 18px; border-radius: 20px; font-weight: 600; }
+
+        /* Cart */
+        .cart-item {
+            background: var(--white); padding: 12px; border-radius: 10px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .checkout-box {
+            background: var(--white); padding: 15px; border-radius: 10px; margin-top: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .btn-checkout {
+            width: 100%; background: var(--pi-purple); color: white; border: none; padding: 12px;
+            border-radius: 8px; font-size: 15px; font-weight: 700; margin-top: 10px; cursor: pointer;
+        }
+
+        /* Profile / My Nala-G */
+        .profile-card {
+            background: var(--dark); color: white; padding: 18px; border-radius: 12px; margin-bottom: 15px;
+        }
+        .menu-item {
+            background: var(--white); padding: 14px; border-radius: 8px; margin-bottom: 8px;
+            display: flex; justify-content: space-between; font-size: 14px; font-weight: 500;
+        }
+        .badge { background: var(--success); color: white; font-size: 11px; padding: 2px 8px; border-radius: 12px; }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 65px;
+            background: var(--white); border-top: 1px solid #e0e0e0;
+            display: flex; justify-content: space-around; align-items: center; z-index: 1000;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; font-size: 11px;
+            color: var(--muted); cursor: pointer; flex: 1; padding: 6px 0;
+        }
+        .nav-item .icon { font-size: 20px; margin-bottom: 3px; }
+        .nav-item.active { color: var(--primary); font-weight: 700; }
+        .cart-badge {
+            background: var(--primary); color: white; font-size: 10px; border-radius: 50%;
+            padding: 1px 5px; margin-left: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="brand">NALA-G <span>Hub</span></div>
+        <select id="currency" class="currency-select" onchange="updateCurrency()">
+            <option value="PI">π Pi (GCV)</option>
+            <option value="USD">$ USD</option>
+            <option value="USDT">₮ USDT</option>
+        </select>
+    </div>
+
+    <!-- 1. HOME SECTION -->
+    <div id="home" class="app-section active">
+        <input type="text" class="search-box" placeholder="Search products on NALA-G Hub...">
+        <div class="banner">
+            <h2>Pay Securely with Pi & Escrow</h2>
+            <p>Global Marketplace • Fast Delivery • Verified Sellers</p>
+        </div>
+        <h3 style="margin-bottom: 10px; font-size: 15px;">🔥 Flash Deals</h3>
+        <div class="grid" id="product-list">
+            <!-- Products loaded via JS -->
+        </div>
+    </div>
+
+    <!-- 2. CATEGORIES SECTION -->
+    <div id="categories" class="app-section">
+        <h3 style="margin-bottom: 12px;">All Categories</h3>
+        <div class="cat-grid">
+            <div class="cat-item">📱 Electronics</div>
+            <div class="cat-item">👕 Fashion & Style</div>
+            <div class="cat-item">🏠 Home & Kitchen</div>
+            <div class="cat-item">💄 Beauty & Health</div>
+            <div class="cat-item">🚗 Auto & Parts</div>
+            <div class="cat-item">🎧 Music & Audio</div>
+        </div>
+    </div>
+
+    <!-- 3. MESSENGER SECTION -->
+    <div id="messenger" class="app-section">
+        <h3 style="margin-bottom: 10px;">Seller Chat</h3>
+        <div class="chat-box" id="chat-box">
+            <div class="msg seller">Muraho! Ni ikihe gicuruzwa ushaka kumenya muri NALA-G Hub?</div>
+        </div>
+        <div class="chat-input-row">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Write a message...">
+            <button class="btn-send" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- 4. CART SECTION -->
+    <div id="cart" class="app-section">
+        <h3 style="margin-bottom: 12px;">Your Cart</h3>
+        <div id="cart-items">
+            <p style="color: var(--muted); font-size: 14px;">Your cart is empty.</p>
+        </div>
+        <div class="checkout-box">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px;">
+                <span>Total:</span>
+                <span id="cart-total">0.00 π</span>
+            </div>
+            <p style="font-size:12px; color:var(--success); margin-top:6px;">
+                🛡️ Protected by NALA-G Escrow
+            </p>
+            <button class="btn-checkout" onclick="checkout()">Proceed to Pay (QR / Pi / Mobile Money)</button>
+        </div>
+    </div>
+
+    <!-- 5. MY NALA-G (PROFILE) SECTION -->
+    <div id="profile" class="app-section">
+        <div class="profile-card">
+            <h3>My NALA-G Account</h3>
+            <p style="font-size: 12px; opacity: 0.8; margin-top: 4px;">Pi Network Verified Buyer • Escrow Active</p>
+        </div>
+        <div class="menu-item"><span>📦 My Orders (Pending / Shipped)</span> <span>›</span></div>
+        <div class="menu-item"><span>🛡️ Escrow Protection Status</span> <span class="badge">Active</span></div>
+        <div class="menu-item"><span>💳 Connected Pi Wallet / QR</span> <span>›</span></div>
+        <div class="menu-item"><span>⚙️ Settings & Currency</span> <span>›</span></div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="openTab('home', this)">
+            <div class="icon">🏠</div>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="openTab('categories', this)">
+            <div class="icon">📂</div>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="openTab('messenger', this)">
+            <div class="icon">💬</div>
+            <span>Messenger</span>
+        </div>
+        <div class="nav-item" onclick="openTab('cart', this)">
+            <div class="icon">🛒</div>
+            <span>Cart<span id="cart-count" class="cart-badge">0</span></span>
+        </div>
+        <div class="nav-item" onclick="openTab('profile', this)">
+            <div class="icon">👤</div>
+            <span>My Nala-G</span>
+        </div>
+    </div>
+
+    <script>
+        // Sample Products (Prices in USD base)
+        const products = [
+            { id: 1, name: "Wireless Earbuds Pro", usd: 25, emoji: "🎧" },
+            { id: 2, name: "Smart Watch Series 9", usd: 45, emoji: "⌚" },
+            { id: 3, name: "Android Smartphone", usd: 180, emoji: "📱" },
+            { id: 4, name: "LED Solar Lamp", usd: 15, emoji: "💡" }
+        ];
+
+        let cart = [];
+        let currency = "PI"; // PI, USD, USDT
+
+        function formatPrice(usd) {
+            if (currency === "PI") return (usd / 10).toFixed(2) + " π"; // Demo conversion rate
+            if (currency === "USDT") return usd.toFixed(2) + " USDT";
+            return "$" + usd.toFixed(2);
+        }
+
+        function renderProducts() {
+            const container = document.getElementById("product-list");
+            container.innerHTML = products.map(p => `
+                <div class="card">
+                    <div class="card-img">${p.emoji}</div>
+                    <div class="card-body">
+                        <div class="card-title">${p.name}</div>
+                        <div class="card-price">${formatPrice(p.usd)}</div>
+                        <button class="btn-add" onclick="addToCart(${p.id})">+ Add to Cart</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function updateCurrency() {
+            currency = document.getElementById("currency").value;
+            renderProducts();
+            renderCart();
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            cart.push(prod);
+            document.getElementById("cart-count").innerText = cart.length;
+            renderCart();
+            alert(prod.name + " added to Cart!");
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cart-items");
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--muted); font-size: 14px;">Your cart is empty.</p>';
+                document.getElementById("cart-total").innerText = formatPrice(0);
+                return;
+            }
+            let totalUsd = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                totalUsd += item.usd;
+                return `
+                    <div class="cart-item">
+                        <span>${item.emoji} ${item.name}</span>
+                        <span style="font-weight:700;">${formatPrice(item.usd)}</span>
+                    </div>
+                `;
+            }).join("");
+            document.getElementById("cart-total").innerText = formatPrice(totalUsd);
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("Your cart is empty!");
+            alert("Proceeding to NALA-G Escrow Payment in " + currency + "!\n(Funds held safely until delivery is confirmed.)");
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            const box = document.getElementById("chat-box");
+            box.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg seller">Murakoze! Tugiye kugufasha vuba kuri ico gicuruzwa.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+
+        function openTab(tabId, element) {
+            document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
